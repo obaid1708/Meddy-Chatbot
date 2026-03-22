@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+.git
+.gitignore
+Dockerfile
+Meddy.ipynb
+nnet.py (2)
