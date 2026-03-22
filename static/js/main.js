@@ -6,7 +6,6 @@ $(document).ready(function () {
   let dataList = $("#symptoms-list");
   let chat = $("#conversation");
 
-  // Handler for any input on the message input field
   input.on("input", function () {
     let insertedValue = $(this).val();
     $("#symptoms-list").empty();
@@ -36,12 +35,10 @@ $(document).ready(function () {
     $.fn.handleUserMessage();
   });
 
-  // Handler for click on one of the suggested symptoms
   dataList.on("click", "li", function () {
     input.val($(this).text());
     $(".symptoms-list-container ").slideUp();
   });
-  //todo: blur on input - does not work with suggestion item clicks
 
   input.on("blur", function () {
     $(".symptoms-list-container ").slideUp();
@@ -53,7 +50,6 @@ $(document).ready(function () {
     }
   });
 
-  // Handler function for sending a message
   $.fn.handleUserMessage = function () {
     if (input.val()) {
       $.fn.appendUserMessage();
@@ -76,7 +72,6 @@ $(document).ready(function () {
     input.val("");
   };
 
-  // Creates the newly sent message element
   $.fn.appendUserMessage = function () {
     var text = input.val();
     $("#conversation").append(
@@ -90,13 +85,12 @@ $(document).ready(function () {
     );
   };
 
-  // Retreives prediction to show as bot message
   $.fn.getPredictedSymptom = function (again) {
     var text = input.val();
     if (again) text = "done";
 
     $.ajax({
-      url: "http://127.0.0.1:5000/symptom",
+      url: "/symptom",  // FIXED HERE
       data: JSON.stringify({ sentence: text }),
       contentType: "application/json; charset=utf-8",
       dataType: "json",
