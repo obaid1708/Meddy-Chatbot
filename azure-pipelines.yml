@@ -23,6 +23,8 @@ steps:
     cliProjectKey: $(sonarq-python)
     cliProjectName: 'python-project'
     cliSources: '.'
+    extraProperties: |
+      sonar.branch.name =
 
 # 6️⃣ Analyze
 - task: SonarQubeAnalyze@8
