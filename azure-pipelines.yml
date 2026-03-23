@@ -1,0 +1,33 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  name: 'nilgiripool'
+
+variables:
+- group: sonar-key
+- name: pythonVersion
+  value: '3.9'
+
+steps:
+- task: SonarQubePrepare@8
+  inputs:
+    SonarQube: 'sonar-connection'
+    scannerMode: 'CLI'
+    configMode: 'manual'
+    cliProjectKey: $(sonarq-python)
+    cliProjectName: 'python-project'
+    cliSources: '.'
+
+# 6️⃣ Analyze
+- task: SonarQubeAnalyze@8
+
+# 7️⃣ Publish
+- task: SonarQubePublish@8
+  inputs:
+    pollingTimeoutSec: '300'
