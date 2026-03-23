@@ -18,13 +18,7 @@ steps:
 - task: SonarQubePrepare@8
   inputs:
     SonarQube: 'sonar-connection'
-    scannerMode: 'CLI'
-    configMode: 'manual'
-    cliProjectKey: $(sonarq-python)
-    cliProjectName: 'python-project'
-    cliSources: '.'
-    extraProperties: |
-      sonar.branch.name =
+    scannerMode: 'other'
 
 # 6️⃣ Analyze
 - task: SonarQubeAnalyze@8
