@@ -34,7 +34,7 @@ stages:
             -Dsonar.host.url=http://localhost:9000 \
             -Dsonar.token=$(sonarq-python) \
             -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
-        workingDirectory: .
+        workingDirectory: '.'
 - stage: Build
   displayName: Build and push stage
   jobs:
