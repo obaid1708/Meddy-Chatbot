@@ -53,6 +53,6 @@ stages:
           $(tag)
     - task: AzureWebAppContainer@1
       inputs:
-        azureSubscription: 'obd-connect'
+        azureSubscription: 'az-connect'
         appName: 'obd-app'
         containers: 'imagname'
