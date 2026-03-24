@@ -29,11 +29,11 @@ stages:
          echo $(sonarq-python) | wc -c
 
           /home/azureuser/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner \
-            -Dsonar.projectKey=$SONAR_TOKEN \
+            -Dsonar.projectKey=$(SONAR_TOKEN) \
             -Dsonar.projectName="Python" \
             -Dsonar.sources=. \
             -Dsonar.host.url=http://localhost:9000 \
-            -Dsonar.token=$SONAR_TOKEN \
+            -Dsonar.token=$(SONAR_TOKEN) \
             -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
         workingDirectory: '.'
         
