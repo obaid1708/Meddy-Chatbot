@@ -14,7 +14,8 @@ variables:
   value: '$(Build.SourcesDirectory)/Dockerfile'
 - name: tag
   value: '$(Build.BuildId)'
-
+pool:
+ name: nilgiripool
   # Agent VM image name
   # vmImageName: 'ubuntu-latest'
 
