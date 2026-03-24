@@ -33,7 +33,7 @@ stages:
             -Dsonar.projectName="Python" \
             -Dsonar.sources=. \
             -Dsonar.host.url=http://localhost:9000 \
-            -Dsonar.token=$($(sonar-token)) \
+            -Dsonar.token=$(sonar-token) \
             -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
         workingDirectory: '.'
         
