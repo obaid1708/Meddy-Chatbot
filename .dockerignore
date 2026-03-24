@@ -1,11 +1,26 @@
+# Environments and Caches
 venv/
+.env
 __pycache__/
 *.pyc
 *.pyo
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Logs and Temps
 *.log
 *.tmp
+.DS_Store
+
+# Git
 .git
 .gitignore
-Dockerfile
+
+# Specific local files to exclude
 Meddy.ipynb
 nnet.py (2)
+
+# Build artifacts (if any exist locally)
+build/
+dist/
+*.egg-info/
