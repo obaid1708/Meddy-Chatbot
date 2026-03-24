@@ -25,7 +25,8 @@ stages:
   - job:
     steps:
       - script: |
-          echo "Starting SonarQube scan..."
+         echo "Checking token..."
+         echo $(sonarq-python) | wc -c
 
           /home/azureuser/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner \
             -Dsonar.projectKey=$(sonarq-python) \
@@ -35,6 +36,9 @@ stages:
             -Dsonar.token=$(sonarq-python) \
             -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
         workingDirectory: '.'
+        
+
+        
 - stage: Build
   displayName: Build and push stage
   jobs:
