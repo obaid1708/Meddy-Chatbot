@@ -20,6 +20,14 @@ pool:
   # vmImageName: 'ubuntu-latest'
 
 stages:
+- stage: debug
+  jobs:
+  - job:
+    steps:
+    - script: |
+        echo "Checking token..."
+        echo $(sonar-token)
+        echo $(sonarq_python) | wc -c
 - stage: Sonartest
   jobs:
   - job:
