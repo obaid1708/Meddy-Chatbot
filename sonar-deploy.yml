@@ -1,0 +1,58 @@
+trigger:
+- dev
+
+resources:
+- repo: self
+
+variables:
+- group: sonar-key
+- name: dockerRegistryServiceConnection
+  value: 'f683a080-48f9-41ab-9470-7af784f4e97b'
+- name: containerRegistry
+  value: 'obddocker.azurecr.io'
+- name: dockerfilePath
+  value: '$(Build.SourcesDirectory)/Dockerfile'
+- name: tag
+  value: '$(Build.BuildId)'
+
+  # Agent VM image name
+  # vmImageName: 'ubuntu-latest'
+
+stages:
+- stage: Sonartest
+  jobs:
+  - job:
+    steps:
+      - script: |
+          echo "Starting SonarQube scan..."
+
+          /home/azureuser/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner \
+            -Dsonar.projectKey=$(sonarq-python) \
+            -Dsonar.projectName="Python" \
+            -Dsonar.sources=. \
+            -Dsonar.host.url=http://localhost:9000 \
+            -Dsonar.token=$(sonarq-python) \
+            -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
+        workingDirectory: .
+- stage: Build
+  displayName: Build and push stage
+  jobs:
+  - job: Build
+    displayName: Build
+    pool:
+      name: nilgiripool
+    steps:
+    - task: Docker@2
+      displayName: Build and push an image to container registry
+      inputs:
+        command: buildAndPush
+        repository: $(imageRepository)
+        dockerfile: $(dockerfilePath)
+        containerRegistry: 'nilgiri-registry'
+        tags: |
+          $(tag)
+    - task: AzureWebAppContainer@1
+      inputs:
+        azureSubscription: 'obd-connect'
+        appName: 'obd-app'
+        containers: 'imagname'
