@@ -28,7 +28,7 @@ stages:
       displayName: 'Fetch secrets from Key Vault'
       inputs:
         azureSubscription: 'az-connect'
-        KeyVaultName: 'sonar-key'
+        KeyVaultName: 'niligiri-vault'
         SecretsFilter: '*'
         RunAsPreJob: true
 
