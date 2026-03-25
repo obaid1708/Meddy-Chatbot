@@ -57,22 +57,21 @@ stages:
   jobs:
   - job: pushimage
     displayName: Build
-    pool:
-      name: nilgiripool
     steps:
     - task: Docker@2
       displayName: Docker Login
       inputs:
         command: login
-        containerRegistry: 'docker-sc'  # Your Docker Hub service connection
+        containerRegistry: 'ACR-nilgiri'  # Your Docker Hub service connection
 
   # Step 2: Build and push your Docker image
     - task: Docker@2
       displayName: Build and Push Docker Image
       inputs:
-        containerRegistry: 'docker-sc'   # Same Docker Hub service connection
-        repository: 'saalimgaur/docker-repo'        # Your Docker Hub repository
+        containerRegistry: 'ACR-nilgiri'   # Same Docker Hub service connection
+        repository: 'python-image'        # Your Docker Hub repository
         command: buildAndPush
+        buildContext: '$(Build.SourcesDirectory)'
         Dockerfile: '**/Dockerfile'      # Path to your Dockerfile
         tags: '$(Build.BuildId)' 
 - stage: 
@@ -83,4 +82,4 @@ stages:
       inputs:
         azureSubscription: 'az-connect'
         appName: 'obd-app'
-        containers: 'saalimgaur/python-image:$(Build.BuildId)'
+        containers: 'containerrgistry12.azurecr.io/python-image:$(Build.BuildId)'
