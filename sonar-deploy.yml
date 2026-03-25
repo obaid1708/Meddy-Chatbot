@@ -1,5 +1,4 @@
-trigger:
-- dev
+trigger: none
 
 resources:
 - repo: self
