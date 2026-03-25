@@ -24,10 +24,21 @@ stages:
   jobs:
   - job:
     steps:
+    - task: AzureKeyVault@2
+      displayName: 'Fetch secrets from Key Vault'
+      inputs:
+        azureSubscription: 'az-connect'
+        KeyVaultName: 'sonar-key'
+        SecretsFilter: '*'
+        RunAsPreJob: true
+
     - script: |
-        echo "Checking token..."
-        echo $(sonar-token)
-        echo $(sonarq_python) | wc -c
+        echo "Using secret: $MY_SECRET"
+      displayName: 'Use secret in script'
+      env:
+        SONAR_TOKEN: $(sonar-token)
+        SONAR_KEY: $(sonarq-python)   
+
 - stage: Sonartest
   jobs:
   - job:
@@ -37,11 +48,11 @@ stages:
          echo $(sonarq-python) | wc -c
 
           /home/azureuser/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner \
-            -Dsonar.projectKey=$(sonarq-python) \
+            -Dsonar.projectKey=$(SONAR_PYTHON) \
             -Dsonar.projectName="Python" \
             -Dsonar.sources=. \
             -Dsonar.host.url=http://localhost:9000 \
-            -Dsonar.token=$(sonar-token) \
+            -Dsonar.token=$(SONAR_TOKEN) \
             -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
         workingDirectory: '.'
         
