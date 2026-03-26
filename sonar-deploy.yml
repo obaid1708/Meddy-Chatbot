@@ -84,4 +84,10 @@ stages:
         azureSubscription: 'az-connect'
         appName: 'python-botnilgiri'
         containers: 'containerrgistry12.azurecr.io/python-image:$(Build.BuildId)'
+        appSettings: >
+          - DOCKER_REGISTRY_SERVER_URL https://containerrgistry12.azurecr.io
+          - DOCKER_REGISTRY_SERVER_USERNAME $(docusername)
+          - DOCKER_REGISTRY_SERVER_PASSWORD $(docpass)
+          - WEBSITES_PORT 5000
+
       
