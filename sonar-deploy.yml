@@ -87,4 +87,5 @@ stages:
         appSettings: |
               [
                 { "name": "WEBSITES_PORT", "value": "5000" }
+                { "name": "DOCKER_REGISTRY_SERVER_URL", "value": "https:/containerrgistry12.azurecr.io }
               ]
