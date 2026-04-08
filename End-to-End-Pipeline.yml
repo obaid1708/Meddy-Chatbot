@@ -62,14 +62,14 @@ stages:
       displayName: Docker Login
       inputs:
         command: login
-        containerRegistry: 'ACR-nilgiri'  # Your Docker Hub service connection
+        containerRegistry: 'nilgiri-acr'  # Your Docker Hub service connection
 
 
   # Step 2: Build and push your Docker image
     - task: Docker@2
       displayName: Build and Push Docker Image
       inputs:
-        containerRegistry: 'ACR-nilgiri'   # Same Docker Hub service connection
+        containerRegistry: 'nilgiri-acr'   # Same Docker Hub service connection
         repository: 'python-image'        # Your Docker Hub repository
         command: buildAndPush
         buildContext: '$(Build.SourcesDirectory)'
@@ -82,7 +82,7 @@ stages:
     - task: AzureWebAppContainer@1
       inputs:
         azureSubscription: 'az-connect'
-        appName: 'python-botnilgiri'
+        appName: 'python-chatbot'
         containers: 'containerrgistry12.azurecr.io/python-image:$(Build.BuildId)'
         appSettings: -DOCKER_REGISTRY_SERVER_URL https://containerrgistry12.azurecr.io -DOCKER_REGISTRY_SERVER_USERNAME $(docusername) -DOCKER_REGISTRY_SERVER_PASSWORD $(docpass) -WEBSITES_PORT 5000
 
