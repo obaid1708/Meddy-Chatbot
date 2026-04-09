@@ -40,7 +40,7 @@ stages:
             -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
         workingDirectory: '.'
         env:
-          SONAR_TOKEN: $(tokensonar)
+          SONAR_TOKEN: $(pytoken)
           SONAR_PYTHON: $(sonarpython)
         
         
