@@ -36,21 +36,30 @@ stages:
     steps:
       - script: |
         displayName: 'Use secret in sonar '
-      - script: |
-         echo "Checking token..."
-         echo $(sonarq-python) | wc -c
+      # - script: |
+      #    echo "Checking token..."
+      #    echo $(sonarq-python) | wc -c
 
-          /home/azureuser/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner \
-            -Dsonar.projectKey=SONAR_PYTHON \
-            -Dsonar.projectName="Python" \
-            -Dsonar.sources=. \
-            -Dsonar.host.url=http://localhost:9000 \
-            -Dsonar.token=$SONAR_TOKEN \
-            -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
-        workingDirectory: '.'
-        env:
-          SONAR_TOKEN: $(tokensonar)
-          SONAR_PYTHON: $(sonarpython)
+      #     /home/azureuser/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner \
+      #       -Dsonar.projectKey=SONAR_PYTHON \
+      #       -Dsonar.projectName="Python" \
+      #       -Dsonar.sources=. \
+      #       -Dsonar.host.url=http://localhost:9000 \
+      #       -Dsonar.token=$SONAR_TOKEN \
+      #       -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
+      #   workingDirectory: '.'
+      #   env:
+      #     SONAR_TOKEN: $(tokensonar)
+      #     SONAR_PYTHON: $(sonarpython)
+      - task: SonarQubePrepare@8
+        displayName: 'SonarQube Prepare'
+        inputs:
+          SonarQube: 'sonar-connection'
+          scannerMode: 'cli'
+          configMode: 'manual'
+          cliProjectKey: $(sonarpython)
+          cliProjectName: 'python'
+        
         
 - stage: Build
   displayName: Build and push stage
