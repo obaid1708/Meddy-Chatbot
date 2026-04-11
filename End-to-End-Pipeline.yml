@@ -5,10 +5,6 @@ resources:
 
 variables:
 - group: sonarvault
-- name: dockerRegistryServiceConnection
-  value: 'f683a080-48f9-41ab-9470-7af784f4e97b'
-- name: containerRegistry
-  value: 'obddocker.azurecr.io'
 - name: dockerfilePath
   value: '$(Build.SourcesDirectory)/Dockerfile'
 - name: tag
