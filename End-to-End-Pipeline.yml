@@ -1,0 +1,86 @@
+trigger: none
+
+resources:
+- repo: self
+
+variables:
+- group: sonarvault
+# - name: dockerRegistryServiceConnection
+#   value: 'f683a080-48f9-41ab-9470-7af784f4e97b'
+# - name: containerRegistry
+#   value: 'obddocker.azurecr.io'
+# - name: dockerfilePath
+#   value: '$(Build.SourcesDirectory)/Dockerfile'
+# - name: tag
+#   value: '$(Build.BuildId)'
+pool:
+ name: nilgiripool
+  # Agent VM image name
+  # vmImageName: 'ubuntu-latest'
+
+stages:
+
+      
+- stage: Sonartest
+  jobs:
+  - job:
+    steps:
+      - script: |
+        displayName: 'Use secret in sonar '
+      - script: |
+         echo "Checking token..."
+         echo $(sonarq-python) | wc -c
+
+          /home/azureuser/sonar-scanner-5.0.1.3006-linux/bin/sonar-scanner \
+            -Dsonar.projectKey=$SONAR_PYTHON \
+            -Dsonar.projectName="Python" \
+            -Dsonar.sources=. \
+            -Dsonar.host.url=http://localhost:9000 \
+            -Dsonar.token=$SONAR_TOKEN \
+            -Dsonar.exclusions=*/dataset/,/.ipynb,*/_pycache_/*
+        workingDirectory: '.'
+        env:
+          SONAR_TOKEN: $(pytoken)
+          SONAR_PYTHON: $(sonarpython)
+        
+        
+- stage: Build
+  displayName: Build and push stage
+  jobs:
+  - job: pushimage
+    displayName: Build
+    steps:
+    - task: Docker@2
+      displayName: Docker Login
+      inputs:
+        command: login
+        containerRegistry: 'nilgiri-acr'  # Your Docker Hub service connection
+
+
+  # Step 2: Build and push your Docker image
+    - task: Docker@2
+      displayName: Build and Push Docker Image
+      inputs:
+        containerRegistry: 'nilgiri-acr'   # Same Docker Hub service connection
+        repository: 'python-image'        # Your Docker Hub repository
+        command: buildAndPush
+        buildContext: '$(Build.SourcesDirectory)'
+        Dockerfile: '**/Dockerfile'      # Path to your Dockerfile
+        tags: '$(Build.BuildId)' 
+- stage: 
+  jobs:
+  - job:
+    steps:
+    - task: AzureWebAppContainer@1
+      inputs:
+        azureSubscription: 'az-connect'
+        appName: 'meddy-chatbot'
+        containers: 'b12nilgiriacr.azurecr.io/python-image:$(Build.BuildId)'
+        appSettings: -DOCKER_REGISTRY_SERVER_URL https://b12nilgiriacr.azurecr.io -DOCKER_REGISTRY_SERVER_USERNAME $(docusername) -DOCKER_REGISTRY_SERVER_PASSWORD $(docpass) -WEBSITES_PORT 5000
+
+          # - DOCKER_REGISTRY_SERVER_URL https://containerrgistry12.azurecr.io
+          # - DOCKER_REGISTRY_SERVER_USERNAME $(docusername)
+          # - DOCKER_REGISTRY_SERVER_PASSWORD $(docpass)
+          # - WEBSITES_PORT 5000
+
+      

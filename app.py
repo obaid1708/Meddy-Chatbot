@@ -35,8 +35,7 @@ disease_precaution = pd.read_csv("data/symptom_precaution.csv")
 disease_precaution['Disease'] = disease_precaution['Disease'].apply(lambda x: x.lower().strip(" "))
 
 symptom_severity = pd.read_csv("data/Symptom-severity.csv")
-symptom_severity = symptom_severity.applymap(lambda s: s.lower().strip(" ").replace(" ", "") if type(s) == str else s)
-
+symptom_severity = symptom_severity.apply(lambda col: col.map(lambda s: s.lower().strip().replace(" ", "") if isinstance(s, str) else s))
 
 with open('data/list_of_symptoms.pickle', 'rb') as data_file:
     symptoms_list = pickle.load(data_file)
@@ -129,3 +128,6 @@ def predict_symptom():
         print("User symptoms:", user_symptoms)
 
     return jsonify(response_sentence.replace("_", " "))
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
